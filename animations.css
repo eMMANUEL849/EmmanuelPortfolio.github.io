@@ -1,0 +1,469 @@
+/* ── PAGE FADE-IN ON LOAD ────────────────────────────────────────── */
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+body {
+  animation: pageFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ── PAGE FADE-OUT ON NAVIGATION ────────────────────────────────── */
+@keyframes pageFadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-8px); }
+}
+body.page-leaving {
+  animation: pageFadeOut 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  pointer-events: none;
+}
+
+/* ── CUSTOM PROPERTIES ──────────────────────────────────────────── */
+:root {
+  --indigo: #4F46E5;
+  --violet: #7C3AED;
+  --sky: #0EA5E9;
+  --emerald: #10B981;
+  --amber: #F59E0B;
+  --rose: #F43F5E;
+}
+
+/* ── LIGHT BODY ─────────────────────────────────────────────────── */
+body {
+  background-color: #EEF2FF;
+  background-image:
+    radial-gradient(ellipse at 6%  12%,  rgba(99,102,241,0.16) 0%, transparent 42%),
+    radial-gradient(ellipse at 94% 78%,  rgba(14,165,233,0.13) 0%, transparent 42%),
+    radial-gradient(ellipse at 50% 50%,  rgba(124,58,237,0.07) 0%, transparent 55%),
+    radial-gradient(ellipse at 18% 90%,  rgba(16,185,129,0.10) 0%, transparent 40%),
+    radial-gradient(ellipse at 82% 8%,   rgba(245,158,11,0.09) 0%, transparent 38%);
+  background-attachment: fixed;
+}
+
+/* ── ANIMATED RAINBOW HEADER BAR ────────────────────────────────── */
+header { position: relative; }
+header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg,
+    #4F46E5, #7C3AED, #0EA5E9, #10B981,
+    #F59E0B, #F43F5E, #4F46E5);
+  background-size: 400% 100%;
+  animation: rainbowBar 8s linear infinite;
+  z-index: 1;
+}
+@keyframes rainbowBar {
+  0%   { background-position: 0%   0; }
+  100% { background-position: 400% 0; }
+}
+
+/* ── SHIMMER LOGO ────────────────────────────────────────────────── */
+.shimmer-logo {
+  background: linear-gradient(90deg,
+    #4F46E5, #7C3AED, #0EA5E9, #10B981, #F59E0B, #4F46E5);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 5s linear infinite;
+}
+@keyframes shimmer {
+  0%   { background-position: 0%   center; }
+  100% { background-position: 300% center; }
+}
+
+/* ── PAGE-LOAD FADE-UP ───────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.delay-1 { animation-delay: 0.12s; }
+.delay-2 { animation-delay: 0.24s; }
+.delay-3 { animation-delay: 0.36s; }
+.delay-4 { animation-delay: 0.48s; }
+.delay-5 { animation-delay: 0.60s; }
+.delay-6 { animation-delay: 0.72s; }
+
+/* ── SCROLL REVEAL ───────────────────────────────────────────────── */
+.reveal, .reveal-left, .reveal-right {
+  opacity: 0;
+  transition:
+    opacity  0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal       { transform: translateY(34px); }
+.reveal-left  { transform: translateX(-42px); }
+.reveal-right { transform: translateX(42px); }
+.reveal.visible,
+.reveal-left.visible,
+.reveal-right.visible { opacity: 1; transform: none; }
+
+/* ── STAGGER DELAYS ──────────────────────────────────────────────── */
+.stagger-1 { transition-delay: 0.08s; }
+.stagger-2 { transition-delay: 0.16s; }
+.stagger-3 { transition-delay: 0.24s; }
+.stagger-4 { transition-delay: 0.32s; }
+.stagger-5 { transition-delay: 0.40s; }
+.stagger-6 { transition-delay: 0.48s; }
+.stagger-7 { transition-delay: 0.56s; }
+.stagger-8 { transition-delay: 0.64s; }
+
+/* ── FLOATING PROFILE GLOW ───────────────────────────────────────── */
+@keyframes floatGlow {
+  0%, 100% { transform: translateY(0)    scale(1);     opacity: 0.55; }
+  50%       { transform: translateY(-14px) scale(1.10); opacity: 0.85; }
+}
+.float-glow { animation: floatGlow 6s ease-in-out infinite; }
+
+/* ── PROFILE RING (animated conic gradient) ─────────────────────── */
+/* Uses a moving linear gradient as a fallback that looks great */
+.profile-ring-animated {
+  background: linear-gradient(90deg,
+    #4F46E5, #7C3AED, #0EA5E9, #10B981, #F59E0B, #F43F5E, #4F46E5);
+  background-size: 400% 400%;
+  animation: profileRingMove 5s linear infinite;
+}
+@keyframes profileRingMove {
+  0%   { background-position: 0%   50%; }
+  100% { background-position: 400% 50%; }
+}
+
+/* ── PULSING AVAILABILITY DOT ────────────────────────────────────── */
+@keyframes pulseDotRing {
+  0%   { box-shadow: 0 0 0 0   rgba(16,185,129,0.7), 0 0 10px rgba(16,185,129,0.4); }
+  70%  { box-shadow: 0 0 0 10px rgba(16,185,129,0),  0 0 10px rgba(16,185,129,0.4); }
+  100% { box-shadow: 0 0 0 0   rgba(16,185,129,0),   0 0 10px rgba(16,185,129,0.4); }
+}
+.pulse-dot { animation: pulseDotRing 2s ease-out infinite; }
+
+/* ── CURSOR BLINK ────────────────────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor::after {
+  content: '|';
+  color: #4F46E5;
+  margin-left: 2px;
+  font-style: normal;
+  animation: blink 1.1s step-end infinite;
+}
+
+/* ── PRIMARY BUTTON ──────────────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(79,70,229,0.45);
+  background: linear-gradient(135deg, #4338CA 0%, #6D28D9 100%);
+}
+.btn-primary:hover::after { opacity: 1; }
+
+/* ── CARD HOVER LIFT ─────────────────────────────────────────────── */
+.project-card,
+.skill-card,
+.about-card,
+.contact-card {
+  transition:
+    transform  0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.3s ease;
+}
+.project-card:hover,
+.skill-card:hover,
+.about-card:hover,
+.contact-card:hover {
+  transform: translateY(-8px) !important;
+  box-shadow: 0 28px 70px rgba(79,70,229,0.16), 0 6px 20px rgba(79,70,229,0.09);
+}
+
+/* ── CARD TOP ACCENT REVEAL ──────────────────────────────────────── */
+.project-card,
+.skill-card,
+.about-card,
+.contact-card {
+  position: relative;
+  isolation: isolate;
+}
+.project-card::before,
+.skill-card::before,
+.about-card::before,
+.contact-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4F46E5, #7C3AED, #0EA5E9);
+  border-radius: 24px 24px 0 0;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 1;
+}
+.project-card:hover::before,
+.skill-card:hover::before,
+.about-card:hover::before,
+.contact-card:hover::before { opacity: 1; }
+
+/* Permanent gold top for featured cards */
+.project-card.featured::before,
+.about-card.gold-top::before {
+  background: linear-gradient(90deg, #D97706, #FBBF24, #D97706);
+  opacity: 1;
+}
+
+/* ── WATERMARK (light override) ──────────────────────────────────── */
+.watermark {
+  -webkit-text-stroke: 1px rgba(79, 70, 229, 0.07) !important;
+}
+
+/* ── TECH CATEGORY TAG COLORS ────────────────────────────────────── */
+.tag-frontend {
+  background: rgba(245,158,11,0.13) !important;
+  border-color: rgba(245,158,11,0.45) !important;
+  color: #92400E !important;
+}
+.tag-backend {
+  background: rgba(16,185,129,0.13) !important;
+  border-color: rgba(16,185,129,0.45) !important;
+  color: #064E3B !important;
+}
+.tag-mobile {
+  background: rgba(124,58,237,0.13) !important;
+  border-color: rgba(124,58,237,0.45) !important;
+  color: #4C1D95 !important;
+}
+.tag-database {
+  background: rgba(59,130,246,0.13) !important;
+  border-color: rgba(59,130,246,0.45) !important;
+  color: #1E3A8A !important;
+}
+.tag-security {
+  background: rgba(239,68,68,0.13) !important;
+  border-color: rgba(239,68,68,0.45) !important;
+  color: #7F1D1D !important;
+}
+.tag-cloud {
+  background: rgba(14,165,233,0.13) !important;
+  border-color: rgba(14,165,233,0.45) !important;
+  color: #0C4A6E !important;
+}
+.tag-data {
+  background: rgba(244,63,94,0.13) !important;
+  border-color: rgba(244,63,94,0.45) !important;
+  color: #881337 !important;
+}
+
+/* ── SKILL CARD CATEGORY LEFT BORDER ─────────────────────────────── */
+.skill-card-frontend { border-left: 4px solid #F59E0B !important; }
+.skill-card-backend  { border-left: 4px solid #10B981 !important; }
+.skill-card-mobile   { border-left: 4px solid #8B5CF6 !important; }
+.skill-card-database { border-left: 4px solid #3B82F6 !important; }
+.skill-card-security { border-left: 4px solid #EF4444 !important; }
+.skill-card-cloud    { border-left: 4px solid #0EA5E9 !important; }
+
+/* ── SKILL ICON BOUNCE ON HOVER ──────────────────────────────────── */
+@keyframes iconBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30%       { transform: translateY(-6px) scale(1.2); }
+  60%       { transform: translateY(-2px) scale(1.05); }
+}
+.skill-icon {
+  display: inline-block;
+  font-size: 1.6rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+.skill-card:hover .skill-icon { animation: iconBounce 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* ── NAV LINK UNDERLINE ──────────────────────────────────────────── */
+.nav-link { position: relative; transition: color 0.2s ease; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -6px;
+  height: 2px;
+  background: linear-gradient(90deg, #4F46E5, #7C3AED);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+
+/* ── SCROLL PROGRESS BAR ─────────────────────────────────────────── */
+.scroll-bar {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #4F46E5, #7C3AED, #0EA5E9);
+  z-index: 9999;
+  transition: width 0.08s linear;
+  pointer-events: none;
+}
+
+/* ── GRADIENT TEXT ───────────────────────────────────────────────── */
+.text-gradient {
+  background: linear-gradient(135deg, #4F46E5, #7C3AED, #0EA5E9);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientShift 4s ease infinite;
+}
+@keyframes gradientShift {
+  0%, 100% { background-position: 0%   50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+/* ── ANIMATED STAT NUMBERS ───────────────────────────────────────── */
+@keyframes colorPulse {
+  0%, 100% { color: #D97706; }
+  33%       { color: #4F46E5; }
+  66%       { color: #7C3AED; }
+}
+.stat-number { animation: colorPulse 4s ease-in-out infinite; }
+
+/* ── TECH BADGE HOVER LIFT ───────────────────────────────────────── */
+.tech-badge {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+.tech-badge:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 4px 14px rgba(79,70,229,0.18);
+}
+
+/* ── SECTION DIVIDER LINE ────────────────────────────────────────── */
+.section-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #4F46E5, #7C3AED, #0EA5E9, transparent);
+}
+
+/* ── FOOTER GRADIENT LINE ────────────────────────────────────────── */
+footer::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent, #4F46E5, #7C3AED, #0EA5E9, #10B981, transparent);
+}
+
+/* ── SKILL PROGRESS BAR ──────────────────────────────────────────── */
+.skill-bar-track {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(79,70,229,0.10);
+  overflow: hidden;
+  margin-top: 0.75rem;
+}
+.skill-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  width: 0;
+  transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.skill-bar-fill.animate { width: var(--skill-pct, 80%); }
+
+/* ── FEATURE ITEM CHECKMARK ──────────────────────────────────────── */
+.feature-item, .trait-item {
+  display: flex;
+  gap: 0.55rem;
+  align-items: flex-start;
+}
+.feature-item::before {
+  content: '✓';
+  color: #4F46E5;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.02rem;
+}
+.trait-item::before {
+  content: '✓';
+  color: #D97706;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.02rem;
+}
+
+/* ── DETAIL ITEM ARROW ───────────────────────────────────────────── */
+.detail-item {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+.detail-item::before {
+  content: '→';
+  color: #4F46E5;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+/* ── SPECIALISMS LIST ARROW ──────────────────────────────────────── */
+.specialism-item {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: #334155;
+  font-size: 0.875rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+.specialism-item:hover { color: #4F46E5; transform: translateX(4px); }
+.specialism-item::before {
+  content: '→';
+  color: #4F46E5;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ── FOCUS VISIBLE ───────────────────────────────────────────────── */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid #4F46E5;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── CARD SCALE-IN (used for stagger bouncing) ───────────────────── */
+@keyframes cardScaleIn {
+  0%   { opacity: 0; transform: scale(0.88) translateY(18px); }
+  60%  { opacity: 1; transform: scale(1.03) translateY(-4px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── AVAILABLE BADGE PULSE ───────────────────────────────────────── */
+.available-badge {
+  animation: availBadge 3s ease-in-out infinite;
+}
+@keyframes availBadge {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(16,185,129,0); }
+  50%       { box-shadow: 0 0 0 6px rgba(16,185,129,0.15); }
+}
+
+/* ── HERO DOT GRID ───────────────────────────────────────────────── */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(79,70,229,0.14) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+}
+
+/* ── FLOATING DECORATIVE ORB ─────────────────────────────────────── */
+@keyframes orbFloat {
+  0%, 100% { transform: translateY(0)    rotate(0deg); }
+  33%       { transform: translateY(-18px) rotate(120deg); }
+  66%       { transform: translateY(-8px)  rotate(240deg); }
+}
+.orb { animation: orbFloat 8s ease-in-out infinite; }
